@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".bob\\strcodec\\strcodec.cmd hook session-start",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".bob\\strcodec\\strcodec.cmd hook prompt",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^read_file$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".bob\\strcodec\\strcodec.cmd hook guard-read",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^execute_command$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".bob\\strcodec\\strcodec.cmd hook guard-clemb",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
